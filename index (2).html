@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>AIPRops | Sistemas, Automatización y Soluciones Digitales para Negocios</title>
+
+  <meta
+    name="description"
+    content="AIPRops desarrolla sistemas inteligentes, automatización de procesos, aplicaciones, páginas web, dashboards y soluciones digitales para empresas en Puerto Rico. Contacto: 787-478-8885 | soluciones@aiprops.online"
+  />
+
+  <style>
+    :root {
+      --navy: #050f1f;
+      --navy-2: #071a31;
+      --navy-3: #0a2745;
+      --cyan: #0fb9d8;
+      --cyan-2: #23d5ee;
+      --orange: #ff6b00;
+      --orange-2: #ff8a1c;
+      --white: #ffffff;
+      --text: #d7e6f7;
+      --muted: #93a9c4;
+      --border: rgba(255, 255, 255, 0.13);
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+      --radius: 26px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 8% 4%, rgba(15, 185, 216, 0.22), transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(255, 107, 0, 0.18), transparent 28%),
+        linear-gradient(180deg, #050f1f 0%, #071526 46%, #020713 100%);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(35, 213, 238, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35, 213, 238, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 86%);
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 38px));
+      margin: 0 auto;
+    }
+
+    .accent {
+      color: var(--cyan);
+    }
+
+    .orange {
+      color: var(--orange);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      transition: 0.24s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange), var(--orange-2));
+      color: white;
+      box-shadow: 0 20px 50px rgba(255, 107, 0, 0.34);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 26px 70px rgba(255, 107, 0, 0.46);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(35, 213, 238, 0.36);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      background: rgba(15, 185, 216, 0.13);
+      border-color: rgba(35, 213, 238, 0.7);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(35, 213, 238, 0.34);
+      background: rgba(15, 185, 216, 0.08);
+      color: #e7fbff;
+      font-size: 14px;
+      font-weight: 850;
+      box-shadow: 0 0 35px rgba(15, 185, 216, 0.12);
+    }
+
+    .badge span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 14px var(--orange);
+    }
+
+    /* HEADER */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(5, 15, 31, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-img {
+      width: 158px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(15, 185, 216, 0.28));
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .mobile-panel {
+      display: none;
+      position: fixed;
+      top: 88px;
+      left: 18px;
+      right: 18px;
+      z-index: 99;
+      padding: 16px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: rgba(5, 15, 31, 0.96);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+    }
+
+    .mobile-panel.active {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mobile-panel a {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+      font-weight: 850;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      padding: 82px 0 62px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      align-items: center;
+      max-width: 1100px;
+    }
+
+    .hero h1 {
+      margin-top: 22px;
+      font-size: clamp(42px, 7vw, 84px);
+      line-height: 0.95;
+      letter-spacing: -3.5px;
+      text-transform: uppercase;
+      font-weight: 1000;
+    }
+
+    .hero h1 span {
+      display: block;
+    }
+
+    .hero p {
+      margin-top: 24px;
+      color: var(--text);
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.65;
+      max-width: 900px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-stats {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 900px;
+    }
+
+    .stat {
+      padding: 17px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border);
+    }
+
+    .stat b {
+      display: block;
+      font-size: 24px;
+      color: white;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 86px 0;
+      position: relative;
+    }
+
+    .section-head {
+      max-width: 840px;
+      margin-bottom: 38px;
+    }
+
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .kicker {
+      color: var(--orange);
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 1000;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(34px, 4vw, 58px);
+      line-height: 1;
+      letter-spacing: -2px;
+      font-weight: 1000;
+      text-transform: uppercase;
+    }
+
+    .section-sub {
+      margin-top: 16px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      min-height: 282px;
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035));
+      overflow: hidden;
+      transition: 0.24s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(35, 213, 238, 0.5);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+    }
+
+    .icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(15, 185, 216, 0.12);
+      border: 1px solid rgba(35, 213, 238, 0.24);
+      color: var(--cyan-2);
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .card:nth-child(even) .icon {
+      background: rgba(255, 107, 0, 0.12);
+      border-color: rgba(255, 107, 0, 0.24);
+      color: var(--orange);
+    }
+
+    .card h3 {
+      font-size: 23px;
+      margin-bottom: 12px;
+      letter-spacing: -0.7px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .card ul {
+      margin-top: 18px;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      color: #dcecff;
+      font-size: 14px;
+    }
+
+    .card li::before {
+      content: "✓";
+      margin-right: 8px;
+      color: var(--cyan);
+      font-weight: 1000;
+    }
+
+    .industries {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.01));
+    }
+
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .industry {
+      min-height: 190px;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .industry b {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .industry p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .steps {
+      display: grid;
+      gap: 15px;
+      margin-top: 26px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 18px;
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.052);
+      border: 1px solid var(--border);
+    }
+
+    .step-number {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(15, 185, 216, 0.24), rgba(255, 107, 0, 0.2));
+      font-size: 22px;
+      font-weight: 1000;
+    }
+
+    .step h3 {
+      font-size: 20px;
+      margin-bottom: 7px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .big-card {
+      padding: 32px;
+      border-radius: 34px;
+      border: 1px solid rgba(35, 213, 238, 0.24);
+      background:
+        radial-gradient(circle at top left, rgba(15, 185, 216, 0.18), transparent 38%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035));
+      box-shadow: var(--shadow);
+    }
+
+    .big-card h3 {
+      margin-top: 20px;
+      font-size: 32px;
+      line-height: 1.08;
+      letter-spacing: -1.2px;
+    }
+
+    .big-card p {
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .benefit-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .benefit {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .benefit b {
+      display: block;
+      color: var(--cyan);
+      font-size: 25px;
+    }
+
+    .benefit span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    /* CONTACT + CALENDLY */
+
+    .agenda-section {
+      padding-top: 90px;
+    }
+
+    .agenda-box {
+      padding: 42px;
+      border-radius: 36px;
+      border: 1px solid rgba(35, 213, 238, 0.24);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(15, 185, 216, 0.18), transparent 30%),
+        radial-gradient(circle at 90% 0%, rgba(255, 107, 0, 0.16), transparent 30%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035));
+      box-shadow: var(--shadow);
+    }
+
+    .agenda-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 22px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .agenda-top p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin-top: 12px;
+      max-width: 740px;
+    }
+
+    .contact-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 26px 0 28px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(35, 213, 238, 0.22);
+      transition: 0.24s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(35, 213, 238, 0.55);
+      background: rgba(15, 185, 216, 0.1);
+    }
+
+    .contact-card span {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: rgba(15, 185, 216, 0.12);
+      border: 1px solid rgba(35, 213, 238, 0.22);
+      font-size: 22px;
+      flex: 0 0 auto;
+    }
+
+    .contact-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .contact-card strong {
+      display: block;
+      color: white;
+      font-size: 15px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .calendly-shell {
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: white;
+    }
+
+    .calendly-inline-widget {
+      min-width: 320px;
+      height: 760px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 34px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
+    .footer-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo-img {
+      width: 132px;
+      height: auto;
+      filter: drop-shadow(0 0 14px rgba(255, 107, 0, 0.2));
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 150;
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #17d66c, #0eb85b);
+      color: white;
+      font-size: 28px;
+      box-shadow: 0 18px 45px rgba(23, 214, 108, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: 0.22s ease;
+    }
+
+    .floating-whatsapp:hover {
+      transform: translateY(-5px) scale(1.04);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .hero-grid,
+      .process-grid,
+      .agenda-top {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .industry-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .logo-img {
+        width: 126px;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-stats,
+      .services-grid,
+      .industry-grid,
+      .benefit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-cta .btn,
+      .agenda-top .btn {
+        width: 100%;
+      }
+
+      .agenda-box {
+        padding: 24px 16px;
+      }
+
+      .calendly-inline-widget {
+        height: 720px;
+      }
+
+      .contact-card {
+        padding: 16px;
+      }
+
+      .floating-whatsapp {
+        width: 58px;
+        height: 58px;
+      }
+    }
+  
+/* AIProps Solutions Lab v2 - adiciones aisladas */
+.lab-section{position:relative;padding:90px 0;background:radial-gradient(ellipse at 70% 10%,rgba(15,185,216,.12),transparent 48%)}
+.lab-kicker{display:inline-flex;align-items:center;gap:8px;color:#23d5ee;font-size:.77rem;letter-spacing:.18em;font-weight:800;text-transform:uppercase;margin-bottom:14px}
+.lab-title{font-size:clamp(2rem,5vw,3.6rem);font-weight:900;line-height:1.06;max-width:800px;margin-bottom:18px;letter-spacing:-.04em}
+.lab-title span{color:#ff7822}.lab-desc{max-width:730px;color:#aec3dc;font-size:1.04rem;line-height:1.7;margin-bottom:28px}
+.lab-stats{display:flex;gap:24px;flex-wrap:wrap;margin:0 0 30px}.lab-stats span{font-size:.84rem;color:#adc4d6}.lab-stats strong{color:#fff;font-size:1.2rem;margin-right:6px}
+.lab-filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 28px}.lab-filter{border:1px solid rgba(255,255,255,.17);background:#0a2039;color:#dce9f5;padding:10px 16px;border-radius:100px;font-size:.82rem;cursor:pointer;font-weight:700;transition:.2s}
+.lab-filter:hover,.lab-filter[aria-pressed=true]{background:#0fb9d8;color:#04111f;border-color:#0fb9d8}
+.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lab-card{overflow:hidden;min-width:0;display:flex;flex-direction:column;border:1px solid rgba(75,182,215,.22);border-radius:22px;background:linear-gradient(155deg,#0d263f,#09192e 70%);box-shadow:0 18px 45px rgba(0,0,0,.2);transition:transform .2s,border-color .2s}
+.lab-card:hover{transform:translateY(-5px);border-color:#0fb9d8}
+.lab-card[hidden]{display:none}
+.lab-art{height:180px;padding:17px 18px;background:radial-gradient(circle at 88% 25%,rgba(255,107,0,.25),transparent 38%),linear-gradient(130deg,#092f4c,#061323);position:relative;overflow:hidden}
+.lab-art::before{content:'';position:absolute;width:220px;height:160px;border:1px solid rgba(35,213,238,.4);border-radius:15px;right:-35px;top:34px;transform:rotate(-12deg);box-shadow:inset 0 0 60px rgba(12,173,210,.12),0 0 40px rgba(0,0,0,.3)}
+.lab-art::after{content:'';position:absolute;width:200px;height:95px;right:10px;top:58px;background:repeating-linear-gradient(90deg,rgba(35,213,238,.23) 0 12px,transparent 12px 29px);opacity:.55;clip-path:polygon(0 80%,18% 53%,35% 60%,55% 22%,74% 41%,100% 0,100% 100%,0 100%)}
+.lab-code{position:relative;z-index:2;font:700 .7rem ui-monospace,monospace;letter-spacing:.14em;color:#78e8fa}.lab-mark{position:relative;z-index:2;font-size:2.5rem;margin-top:27px;line-height:1}.lab-art b{position:absolute;bottom:16px;left:18px;z-index:2;color:#e4faff;font-size:.68rem;letter-spacing:.13em}
+.lab-body{padding:22px;display:flex;flex:1;flex-direction:column}.lab-type{color:#ff8a1c;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}.lab-body h3{font-size:1.35rem;margin:10px 0}.lab-body p{font-size:.91rem;line-height:1.62;color:#a9c0d8;flex:1}.lab-tags{font-size:.74rem;color:#6dddf0;padding:16px 0;line-height:1.5}
+.lab-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.lab-action{display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;border-radius:10px;text-decoration:none;padding:9px 7px;font-size:.78rem;font-weight:800;border:1px solid rgba(255,255,255,.2);cursor:pointer;background:#102a46;color:white}.lab-action.main{background:linear-gradient(110deg,#f76b13,#ff8b31);border-color:transparent;color:#071526}.lab-action:hover{filter:brightness(1.1)}
+.lab-note{color:#91acc4;margin:26px 0 0;font-size:.81rem;line-height:1.65}.lab-video-dialog{max-width:780px;width:calc(100% - 32px);border:1px solid #29728f;border-radius:22px;background:#08192c;color:white;padding:0;box-shadow:0 30px 100px rgba(0,0,0,.8);margin:auto}.lab-video-dialog::backdrop{background:rgba(0,5,17,.85);backdrop-filter:blur(5px)}.lab-dialog-content{padding:25px}.lab-dialog-top{display:flex;justify-content:space-between;align-items:start;gap:16px}.lab-dialog-title{font-size:1.7rem;margin-bottom:10px}.lab-dialog-close{border:1px solid #53687c;border-radius:8px;background:#102b43;color:#fff;padding:9px 12px;cursor:pointer}.lab-placeholder{display:flex;justify-content:center;align-items:center;text-align:center;flex-direction:column;gap:12px;aspect-ratio:16/9;border-radius:12px;background:radial-gradient(circle,#103957,#071a2e 66%);border:1px dashed #267997;color:#b2d2e5;padding:24px;margin:16px 0}.lab-placeholder strong{color:white;font-size:1.12rem}.lab-placeholder .play{font-size:3rem;color:#ff7b24}.lab-dialog-content video{width:100%;border-radius:12px;margin:16px 0;background:#020c18}.lab-dialog-copy{font-size:.91rem;color:#c4d5e4;line-height:1.65;margin:12px 0 18px}.lab-dialog-cta{display:inline-flex;background:#ff6b00;color:#07101b;border-radius:10px;padding:13px 18px;font-weight:800;text-decoration:none}
+@media(max-width:940px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.lab-section{padding:60px 0}.lab-grid{grid-template-columns:1fr}.lab-art{height:165px}.lab-stats{gap:12px}.lab-dialog-content{padding:18px}}
+@media(prefers-reduced-motion:reduce){.lab-card{transition:none}}
+
+
+/* AIProps · Formulario de prospectos y agendamiento después de enviar */
+.lead-panel,.lead-success{margin-top:24px;padding:clamp(22px,4vw,34px);background:linear-gradient(135deg,#0b2638,#081b2b);border:1px solid #28566a;border-radius:20px}
+.lead-heading h3,.lead-success h3{font-size:clamp(25px,3vw,36px);margin:10px 0;color:#fff}.lead-heading p,.lead-success p{color:#c4dae3;line-height:1.65}
+.lead-badge{display:inline-block;color:#2ce4da;font-size:12px;letter-spacing:.08em;font-weight:800;text-transform:uppercase}
+.lead-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.lead-form label{color:#d5e6ed;font-size:14px;font-weight:700;display:block}
+.lead-form input:not([type=checkbox]),.lead-form select,.lead-form textarea{display:block;width:100%;margin-top:8px;padding:13px 14px;border-radius:10px;background:#071725;border:1px solid #396074;color:#fff;font:inherit;outline-offset:3px}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{border-color:#20d0dc;outline:2px solid #20d0dc33}
+.lead-form input::placeholder,.lead-form textarea::placeholder{color:#90aab8}
+.lead-form .lead-full{grid-column:1/-1}.lead-consent{display:flex!important;align-items:flex-start;gap:10px;line-height:1.6;font-weight:400!important}
+.lead-consent input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:#12c6d6}.lead-consent a{color:#69e4ee}
+.lead-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}.lead-actions button:disabled{opacity:.5;cursor:progress}
+#leadStatus{font-weight:600;color:#d9edee}.lead-honeypot{position:absolute;left:-9999px;top:-9999px}
+.lead-secondary{display:inline-block;margin:12px 20px;color:#56e4ed;text-decoration:underline}.lead-calendar{height:760px;margin-top:18px;background:#fff;border-radius:16px;overflow:auto}
+.lead-success[hidden],.lead-calendar[hidden]{display:none!important}.lead-footnote{font-size:12px!important}
+@media(max-width:720px){.lead-form{grid-template-columns:1fr}.lead-form .lead-full{grid-column:auto}.lead-calendar{height:740px}.lead-secondary{margin-left:0}}
+</style>
+<style>
+.welcome-section{padding:78px 0;background:radial-gradient(circle at 74% 20%,rgba(8,174,191,.14),transparent 42%),#061827;border-block:1px solid rgba(32,185,207,.22)}
+.welcome-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:42px;align-items:center}
+.welcome-copy h2{font-size:clamp(30px,3.4vw,53px);line-height:1.08;margin:18px 0;color:#fff}.welcome-copy h2 span{color:#18c8dd}.welcome-copy p{color:#c0d7df;line-height:1.7;font-size:17px}.welcome-cta{display:inline-block;margin-top:20px;padding:14px 22px;background:#ff6b00;color:#04131c;text-decoration:none;border-radius:10px;font-weight:800}
+.welcome-media video{width:100%;display:block;background:#010b14;aspect-ratio:16/9;object-fit:contain;border:1px solid #26758b;border-radius:15px;box-shadow:0 18px 55px rgba(0,0,0,.35)}.welcome-media small{display:block;color:#9fbcc9;margin-top:12px}
+.lab-card .lab-art{position:relative;overflow:hidden}.lab-card .lab-art::before{content:'';position:absolute;inset:0;background-image:var(--poster);background-size:cover;background-position:center;opacity:.3;filter:saturate(1.1)}.lab-card .lab-art>*{position:relative}
+.lab-video-holder video{max-width:100%;height:auto}
+@media(max-width:800px){.welcome-layout{grid-template-columns:1fr}.welcome-section{padding:46px 0}}
+</style>
+<style>
+/* AIProps Conversion V2 — enfoque mobile-first */
+html{scroll-padding-top:85px}
+.hero{padding:60px 0 34px}.hero h1{font-size:clamp(36px,5.6vw,67px);line-height:1.04;letter-spacing:-2px}.hero p{max-width:650px;margin-top:18px}.hero-cta{margin-top:22px}
+.hero-stats{margin-top:24px}
+.express-section{padding:32px 0 70px;scroll-margin-top:85px}
+.express-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:28px}
+.express-intro{padding:30px 8px 20px 0}.express-intro h2{font-size:clamp(30px,4vw,50px);line-height:1.08;letter-spacing:-1px}.express-intro h2 span{color:#23d5ee}
+.express-intro>p{margin:15px 0;color:#b5ccdf;line-height:1.6}.need-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.need-choice{cursor:pointer;text-align:left;display:flex;align-items:center;gap:9px;padding:14px;min-height:66px;color:#e8f5ff;background:linear-gradient(145deg,#123150,#071b30);border:1px solid rgba(35,213,238,.25);border-radius:14px;font:700 .88rem/1.3 inherit;transition:border-color .2s,background .2s}
+.need-choice:hover,.need-choice[aria-pressed=true]{border-color:#ff8a1c;background:linear-gradient(145deg,#184766,#10243b)}
+.express-note{font-size:.87rem!important}
+.express-form-col .lead-panel{margin-top:0}.express-form-col .lead-success{margin-top:0}.lead-form{gap:13px}.lead-form label{font-size:13px}
+.lead-form input:not([type=checkbox]),.lead-form select,.lead-form textarea{font-size:16px;min-height:47px;padding:11px 13px}
+.field-optional{font-weight:400;color:#9cb4c3}.lead-actions button{width:100%;white-space:normal}.lead-footnote{font-size:12px;color:#a5bdc9}
+.mobile-convert-cta{display:none}.mobile-convert-cta[hidden]{display:none!important}
+@media(max-width:850px){.express-layout{grid-template-columns:1fr;gap:13px}.express-intro{padding:8px 0 0}.need-options{margin-top:15px}.lead-form{grid-template-columns:1fr}.lead-form .lead-full{grid-column:1}.hero-stats{display:none}.hero{padding:40px 0 20px}.hero h1{font-size:clamp(34px,8vw,53px)}.hero p{font-size:16px;line-height:1.5}.hero-cta{margin-top:17px}.hero-cta .btn{width:100%}.express-section{padding:20px 0 48px}.express-form-col .lead-panel{padding:22px 17px}.welcome-section{padding:38px 0}#servicios,#soluciones{padding:45px 0}.card{min-height:0;padding:20px}.industry{min-height:0;padding:18px}.lab-section{padding:55px 0}}
+@media(max-width:640px){.need-options{gap:8px}.need-choice{padding:12px 9px;font-size:13px;min-height:60px}.need-choice:last-child{grid-column:1/-1}.mobile-convert-cta{display:flex;position:fixed;z-index:120;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(4,14,28,.96);border-top:1px solid rgba(35,213,238,.3);align-items:center;justify-content:center;font-weight:900;color:#fff;text-decoration:none}.mobile-convert-cta span{background:#ff6b00;padding:12px 25px;text-align:center;border-radius:12px;width:100%;max-width:500px}.floating-whatsapp{bottom:83px;right:14px;width:49px;height:49px;font-size:22px}body{padding-bottom:65px}.lead-success,.lead-panel{scroll-margin-top:95px}}
+</style>
+  <!-- Pixel se carga solo tras consentimiento explicito -->
+  <script defer src="assets/meta-pixel-consent.js"></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="AIPRops Inicio">
+        <img src="assets/logo.png" alt="AIPRops Logo" class="logo-img">
+      </a>
+
+      <nav class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#soluciones">Soluciones</a>
+        <a href="/next/" style="color:#62baff;font-weight:900">NEXT</a>
+        <a href="#demo-lab">Demo Lab</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#agenda">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="tel:+17874788885">
+          787-478-8885
+        </a>
+
+        <a class="btn btn-secondary" href="mailto:soluciones@aiprops.online">
+          Email
+        </a>
+
+        <a class="btn btn-primary" href="#agenda">
+          Solicitar evaluación
+        </a>
+      </div>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+    </div>
+
+    <div class="mobile-panel" id="mobilePanel">
+      <a href="#servicios">Servicios</a>
+      <a href="#soluciones">Soluciones</a>
+        <a href="/next/" style="color:#62baff;font-weight:900">NEXT</a>
+      <a href="#demo-lab">Demo Lab</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#agenda">Solicitar evaluación</a>
+      <a href="tel:+17874788885">Llamar: 787-478-8885</a>
+      <a href="mailto:soluciones@aiprops.online">Email: soluciones@aiprops.online</a>
+      <a href="https://wa.me/17874788885" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="container" style="padding-top:25px;padding-bottom:12px"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px;border:1px solid #347bc1;border-radius:20px;background:linear-gradient(110deg,#102b50,#081525)"><div><span style="color:#6bbcff;font-weight:800;font-size:12px;letter-spacing:2px">NUEVA DIVISIÓN · AIPROPS NEXT</span><h2 style="font-size:clamp(22px,4vw,34px);margin:6px 0">Tu próxima ventaja competitiva.</h2><p style="color:#c5d9ed">Multiplica tus capacidades con inteligencia artificial y tecnología aplicada.</p></div><a class="btn btn-primary" href="/next/" style="background:#146fe1;color:white">Descubre NEXT →</a><a class="btn btn-primary" href="/next/ai-advantage/" style="background:#146fe1;color:white">AI ADVANTAGE · 12 dic. →</a></div></section>
+
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div>
+          <div class="badge">
+            <span></span>
+            Tecnología, automatización y sistemas para empresas
+          </div>
+
+          <h1>
+            Menos trabajo manual
+            <span class="accent">más control</span>
+            <span class="orange">para tu negocio</span>
+          </h1>
+
+          <p>
+            Automatizamos cotizaciones, inventario, facturación y procesos empresariales.
+            Cuéntanos qué necesitas mejorar y exploremos una solución adaptada a tu empresa.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#agenda">
+              Quiero mejorar mi negocio →
+            </a>
+
+            <a class="btn btn-secondary" href="#demo-lab">
+              Ver sistemas
+            </a>
+
+
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <b>Control</b>
+              <span>Procesos centralizados, organizados y medibles.</span>
+            </div>
+
+            <div class="stat">
+              <b>Eficiencia</b>
+              <span>Menos tareas repetitivas y más productividad.</span>
+            </div>
+
+            <div class="stat">
+              <b>Escala</b>
+              <span>Sistemas listos para crecer con tu operación.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="agenda" class="agenda-section express-section">
+      <div class="container express-layout">
+        <div class="express-intro">
+          <span class="lab-kicker">✦ EVALUACIÓN PERSONALIZADA</span>
+          <h2>¿Qué necesitas <span>mejorar?</span></h2>
+          <p>Selecciona el área que más trabajo te causa. No necesitas conocer nuestros sistemas para empezar.</p>
+          <div class="need-options" role="group" aria-label="Selecciona qué quieres mejorar">
+            <button type="button" class="need-choice" data-need="Cotizaciones y facturación">🧾 <span>Cotizaciones y facturación</span></button>
+            <button type="button" class="need-choice" data-need="Inventario y ventas">📦 <span>Inventario y ventas</span></button>
+            <button type="button" class="need-choice" data-need="Automatización de procesos">⚙️ <span>Procesos manuales</span></button>
+            <button type="button" class="need-choice" data-need="Organización y reportes">📊 <span>Organización y reportes</span></button>
+            <button type="button" class="need-choice" data-need="Otra necesidad">✨ <span>Otra necesidad</span></button>
+          </div>
+          <p class="express-note">También diseñamos soluciones a la medida para distintas industrias.</p>
+        </div>
+        <div class="express-form-col">
+          <div class="lead-panel" id="leadPanel">
+            <div class="lead-heading"><span class="lead-badge">Toma menos de un minuto</span><h3>Hablemos de tu negocio</h3><p>Déjanos tus datos y nos comunicaremos para conocer lo que necesitas.</p></div>
+            <form id="aipropsLeadForm" class="lead-form" novalidate>
+              <div class="lead-honeypot" aria-hidden="true"><label>Sitio web<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+              <input type="hidden" name="need" id="leadNeed" value="">
+              <input type="hidden" name="industry" value="">
+              <input type="hidden" name="tools" value="">
+              <input type="hidden" name="timeline" value="">
+              <input type="hidden" name="contactPreference" value="Correo electrónico">
+              <label>Tu nombre *<input name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Nombre y apellido"></label>
+              <label>Correo electrónico *<input name="email" type="email" autocomplete="email" required maxlength="180" placeholder="tucorreo@ejemplo.com"></label>
+              <label>Nombre del negocio <span class="field-optional">(opcional)</span><input name="business" type="text" maxlength="150" placeholder="Tu empresa o proyecto"></label>
+              <label>WhatsApp <span class="field-optional">(opcional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="35" placeholder="787-000-0000"></label>
+              <label class="lead-full">¿Qué solución te interesa? <span class="field-optional">(opcional)</span><select name="solution" id="leadSolution"><option value="">Aún no estoy seguro/a</option><option>QuoteFlow Pro</option><option>AutoSales Pro</option><option>LegalOps Pro</option><option>RetailControl Pro</option><option>ReconciliationHub Pro</option><option>Business ERP Pro</option><option>Automatización personalizada</option><option>Sistema a la medida / todavía no estoy seguro</option></select></label>
+              <label class="lead-full">Cuéntanos brevemente <span class="field-optional">(opcional)</span><textarea name="challenge" rows="2" maxlength="2000" placeholder="¿Qué proceso te gustaría mejorar?"></textarea></label>
+              <label class="lead-full lead-consent"><input type="checkbox" name="consent" required><span>Autorizo a AIProps a contactarme sobre esta solicitud. Consulta la <a href="politica-de-privacidad/" target="_blank" rel="noopener">política de privacidad</a>. *</span></label>
+              <div class="lead-full lead-actions"><button type="submit" class="btn btn-primary" id="leadSubmitBtn">Solicitar evaluación →</button><span id="leadStatus" role="status" aria-live="polite"></span></div>
+              <p class="lead-full lead-footnote">Sin reserva automática: podrás seleccionar una reunión después de enviar.</p>
+            </form>
+          </div>
+          <div id="leadSuccess" class="lead-success" hidden tabindex="-1">
+            <span class="lead-badge">02 · Solicitud recibida</span><h3>¡Gracias por comunicarte con AIProps!</h3>
+            <p id="leadSuccessCopy">Te enviamos una confirmación por correo. Revisaremos tu solicitud para comunicarnos contigo.</p>
+            <p><strong>¿Prefieres elegir una fecha de una vez?</strong> Puedes ver nuestra disponibilidad y seleccionar un espacio. No necesitas volver a escribir tus datos.</p>
+            <button type="button" class="btn btn-primary" id="openCalendly">Ver fechas disponibles →</button>
+            <a class="lead-secondary" id="calendlyFallback" href="https://calendly.com/aiprops/30min" target="_blank" rel="noopener">Abrir Calendly en otra pestaña ↗</a>
+            <div id="calendlyAfterLead" class="lead-calendar" hidden></div>
+            <p class="lead-footnote">La solicitud no reserva una cita automáticamente. Una reunión queda confirmada solo cuando completas la selección en Calendly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section id="bienvenida" class="welcome-section"><div class="container welcome-layout"><div class="welcome-copy"><span class="lab-kicker">✦ CONOCE A AIPROPS</span><h2>TECNOLOGÍA QUE SE <span>ADAPTA A TU NEGOCIO.</span></h2><p>Conoce quién está detrás de AIProps, cómo trabajamos y cómo explorar las soluciones demostrativas. Cada negocio es diferente: el sistema se diseña alrededor de sus procesos.</p><a class="welcome-cta" href="#demo-lab">Explorar las 6 soluciones ↗</a></div><div class="welcome-media"><video controls preload="metadata" playsinline poster="assets/demos/intro-poster.jpg" aria-label="Video de presentación de AIProps"><source src="assets/demos/intro.mp4" type="video/mp4">Tu navegador no soporta video HTML5.</video><small>Presentación personal de AIProps · 1:16 · Pulsa reproducir para comenzar</small></div></div></section>
+
+
+
+<!-- AIProps Solutions Lab: biblioteca audiovisual (sin videos inventados) -->
+<section id="demo-lab" class="lab-section" aria-labelledby="lab-heading"><div class="container"><div class="lab-kicker">✦ AIProps / Solutions Lab</div><h2 class="lab-title" id="lab-heading">NO SOLO LO DECIMOS. <span>TE MOSTRAMOS LO QUE CONSTRUIMOS.</span></h2><p class="lab-desc">Explora soluciones digitales para empresas. Cada sistema puede adaptarse a tu operación, industria y flujo de trabajo. Conoce sistemas adaptables a diferentes empresas. Mira los siete videos comerciales y descubre soluciones configurables según las necesidades de cada negocio.</p><div class="lab-stats"><span><strong>06</strong> soluciones destacadas</span><span><strong>07</strong> videos disponibles · <strong>01</strong> objetivo: transformar tu operación</span></div><div class="lab-filters" role="group" aria-label="Filtrar soluciones"><button type="button" class="lab-filter" data-filter="todos" aria-pressed="true">Todos</button><button type="button" class="lab-filter" data-filter="ventas" aria-pressed="false">Ventas</button><button type="button" class="lab-filter" data-filter="inventario" aria-pressed="false">Inventario</button><button type="button" class="lab-filter" data-filter="contabilidad" aria-pressed="false">Contabilidad</button><button type="button" class="lab-filter" data-filter="legal" aria-pressed="false">Legal</button><button type="button" class="lab-filter" data-filter="operaciones" aria-pressed="false">Operaciones</button></div><div class="lab-grid"><article class="lab-card" data-category="legal"><div class="lab-art"><span class="lab-code">AIPROPS / SOLUTIONS LAB</span><div class="lab-mark" aria-hidden="true">⚖</div>
+</div><div class="lab-body"><span class="lab-type">Gestión legal</span><h3>LegalOps Pro</h3><p>Clientes, casos, documentos y vencimientos.</p><div class="lab-tags">Expedientes · Tareas · Calendario</div><div class="lab-actions"><button type="button" class="lab-action" data-demo="legalops" aria-label="Ver presentación de LegalOps">▶ Ver video</button><a class="lab-action main" href="soluciones/legalops/" aria-label="Conocer detalles de LegalOps">Conocer más ↗</a></div></div></article><article class="lab-card" data-category="ventas"><div class="lab-art"><span class="lab-code">AIPROPS / SOLUTIONS LAB</span><div class="lab-mark" aria-hidden="true">▤</div></div><div class="lab-body"><span class="lab-type">Cotización y ventas</span><h3>QuoteFlow Pro</h3><p>Cotizaciones, facturación, inventario y cobros. Demo real en una ferretería; adaptable a otros comercios.</p><div class="lab-tags">Cotizaciones · Facturas · Reportes</div><div class="lab-actions"><button type="button" class="lab-action" data-demo="quoteflow" aria-label="Reproducir video comercial QuoteFlow Pro">▶ Ver video</button><a class="lab-action main" href="soluciones/quoteflow/" aria-label="Conocer QuoteFlow Pro">Conocer más ↗</a></div></div></article><article class="lab-card" data-category="inventario"><div class="lab-art"><span class="lab-code">AIPROPS / SOLUTIONS LAB</span><div class="lab-mark" aria-hidden="true">🚘</div></div><div class="lab-body"><span class="lab-type">Dealers de autos</span><h3>AutoSales Pro</h3><p>Inventario de unidades, costos acumulados, ventas y márgenes.</p><div class="lab-tags">Vehículos · Costos · Rentabilidad</div><div class="lab-actions"><button type="button" class="lab-action" data-demo="autosales" aria-label="Ver presentación de AutoSales Pro">▶ Ver video</button><a class="lab-action main" href="soluciones/autosales/" aria-label="Conocer detalles de AutoSales Pro">Conocer más ↗</a></div></div></article><article class="lab-card" data-category="inventario"><div class="lab-art"><span class="lab-code">AIPROPS / SOLUTIONS LAB</span><div class="lab-mark" aria-hidden="true">▦</div></div><div class="lab-body"><span class="lab-type">Comercio e inventario</span><h3>RetailControl Pro</h3><p>Compras, proveedores, existencias y alertas de reposición.</p><div class="lab-tags">Inventario · Alertas · Compras</div><div class="lab-actions"><button type="button" class="lab-action" data-demo="retail" aria-label="Ver presentación de RetailControl">▶ Ver video</button><a class="lab-action main" href="soluciones/retail/" aria-label="Conocer detalles de RetailControl">Conocer más ↗</a></div></div></article><article class="lab-card" data-category="contabilidad"><div class="lab-art"><span class="lab-code">AIPROPS / SOLUTIONS LAB</span><div class="lab-mark" aria-hidden="true">≋</div></div><div class="lab-body"><span class="lab-type">Contabilidad y control</span><h3>ReconciliationHub Pro</h3><p>Cierres diarios, diferencias, aprobaciones e historial auditable.</p><div class="lab-tags">Cuadres · Validación · Auditoría</div><div class="lab-actions"><button type="button" class="lab-action" data-demo="reconciliation" aria-label="Ver presentación de ReconciliationHub">▶ Ver video</button><a class="lab-action main" href="soluciones/reconciliation/" aria-label="Conocer detalles de ReconciliationHub">Conocer más ↗</a></div></div></article><article class="lab-card" data-category="operaciones"><div class="lab-art"><span class="lab-code">AIPROPS / SOLUTIONS LAB</span><div class="lab-mark" aria-hidden="true">◈</div></div><div class="lab-body"><span class="lab-type">Operación empresarial</span><h3>Business ERP Pro</h3><p>Clientes, cotizaciones, facturas, inventario e indicadores.</p><div class="lab-tags">Operaciones · Finanzas · Reportes</div><div class="lab-actions"><button type="button" class="lab-action" data-demo="erp" aria-label="Ver presentación de Business ERP">▶ Ver video</button><a class="lab-action main" href="soluciones/erp/" aria-label="Conocer detalles de Business ERP">Conocer más ↗</a></div></div></article></div><p class="lab-note">Las tarjetas muestran conceptos de sistemas personalizables. Los videos muestran prototipos funcionales de demostración, con datos ficticios. Cada implementación empresarial se diseña y valida según sus requerimientos.</p></div></section>
+<dialog class="lab-video-dialog" id="labVideoDialog" aria-labelledby="labDialogTitle"><div class="lab-dialog-content"><div class="lab-dialog-top"><h2 class="lab-dialog-title" id="labDialogTitle">Demostración</h2><button type="button" class="lab-dialog-close" id="labDialogClose" aria-label="Cerrar demostración">✕ Cerrar</button></div><div id="labVideoHolder"></div><p class="lab-dialog-copy" id="labDialogCopy"></p><a class="lab-dialog-cta" href="#agenda" id="labDialogCta">Solicitar información →</a></div></dialog>
+
+    <section id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Qué hacemos</div>
+          <h2 class="section-title">Servicios diseñados para modernizar tu operación</h2>
+          <p class="section-sub">
+            AIPRops ayuda a negocios que necesitan dejar atrás procesos manuales,
+            información dispersa, archivos desorganizados y reportes lentos.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="card">
+            <div class="icon">⚙️</div>
+            <h3>Automatización de procesos</h3>
+            <p>
+              Reducimos tareas repetitivas conectando formularios, correos,
+              documentos, aprobaciones, notificaciones y reportes.
+            </p>
+            <ul>
+              <li>Flujos automáticos</li>
+              <li>Alertas y recordatorios</li>
+              <li>Menos errores operacionales</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">🧩</div>
+            <h3>Creación de sistemas</h3>
+            <p>
+              Diseñamos sistemas personalizados para administrar clientes,
+              casos, ventas, inventario, gastos, documentos y operaciones.
+            </p>
+            <ul>
+              <li>Sistemas a la medida</li>
+              <li>Paneles administrativos</li>
+              <li>Control por roles y áreas</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">📱</div>
+            <h3>Aplicaciones para negocios</h3>
+            <p>
+              Creamos aplicaciones internas para capturar datos, consultar información,
+              operar procesos y mantener al equipo conectado.
+            </p>
+            <ul>
+              <li>Apps móviles y escritorio</li>
+              <li>Formularios inteligentes</li>
+              <li>Consulta de información</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">🌐</div>
+            <h3>Páginas web para negocios</h3>
+            <p>
+              Desarrollamos páginas informativas, landing pages, catálogos y
+              páginas orientadas a ventas.
+            </p>
+            <ul>
+              <li>Páginas informativas</li>
+              <li>Webs para ventas</li>
+              <li>Diseño profesional</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">📊</div>
+            <h3>Dashboards y reportes</h3>
+            <p>
+              Convertimos datos en reportes visuales para tomar decisiones más rápidas
+              y tener mayor control operacional.
+            </p>
+            <ul>
+              <li>Métricas en tiempo real</li>
+              <li>Reportes gerenciales</li>
+              <li>Indicadores de productividad</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">🔐</div>
+            <h3>Organización y control</h3>
+            <p>
+              Estructuramos la información para que tu empresa tenga más visibilidad,
+              seguimiento, seguridad y eficiencia.
+            </p>
+            <ul>
+              <li>Información centralizada</li>
+              <li>Documentos organizados</li>
+              <li>Procesos medibles</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="soluciones" class="industries">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">Ejemplos de soluciones</div>
+          <h2 class="section-title">Sistemas para diferentes tipos de empresas</h2>
+          <p class="section-sub">
+            No vendemos una plantilla genérica. Evaluamos cómo opera tu negocio
+            y diseñamos una solución alineada a tu flujo real de trabajo.
+          </p>
+        </div>
+
+        <div class="industry-grid">
+          <div class="industry">
+            <b>⚖️ Sistema legal</b>
+            <p>Clientes, casos, documentos, correos, calendario, tareas, pagos online y reportes.</p>
+          </div>
+
+          <div class="industry">
+            <b>🚗 Sistema de dealer</b>
+            <p>Vehículos, inventario, gastos, ventas, clientes, pagos, comisiones y dashboards.</p>
+          </div>
+
+          <div class="industry">
+            <b>🧾 Soluciones contables</b>
+            <p>Cuadres, conciliaciones, reportes, facturas, seguimiento de pagos y automatización documental.</p>
+          </div>
+
+          <div class="industry">
+            <b>🛒 Comercios y ventas</b>
+            <p>Catálogos, órdenes, inventario, rutas, cotizaciones, seguimiento de clientes y ventas.</p>
+          </div>
+
+          <div class="industry">
+            <b>🏗️ Constructoras</b>
+            <p>Proyectos, cotizaciones, gastos, nómina, documentos, estados de avance y reportes.</p>
+          </div>
+
+          <div class="industry">
+            <b>🍽️ Restaurantes</b>
+            <p>Inventario, compras, costos, tareas, controles internos y reportes de operación.</p>
+          </div>
+
+          <div class="industry">
+            <b>📦 Distribución</b>
+            <p>Órdenes, receiving, rutas, vendedores, fotos, documentos, inventario y exportaciones.</p>
+          </div>
+
+          <div class="industry">
+            <b>🏢 Empresas de servicios</b>
+            <p>Clientes, solicitudes, seguimiento, documentación, tareas, calendario y reportes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso">
+      <div class="container process-grid">
+
+        <div>
+          <div class="kicker">Cómo trabajamos</div>
+          <h2 class="section-title">De la idea al sistema funcional</h2>
+          <p class="section-sub">
+            Entendemos tu operación, detectamos cuellos de botella y creamos una solución
+            que te ayude a controlar, medir y escalar.
+          </p>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>Evaluación inicial</h3>
+                <p>Conversamos sobre tu negocio, procesos actuales, herramientas y problemas operativos.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>Diseño de solución</h3>
+                <p>Definimos módulos, pantallas, automatizaciones, permisos, reportes y flujo ideal.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>Desarrollo e implementación</h3>
+                <p>Creamos el sistema, conectamos datos, automatizamos procesos y validamos resultados.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>Entrega, ajustes y soporte</h3>
+                <p>Capacitamos, ajustamos detalles y dejamos la operación clara, organizada y funcional.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="big-card">
+          <div class="badge">
+            <span></span>
+            Simplificación, control y eficiencia
+          </div>
+
+          <h3>
+            Tu negocio no necesita trabajar más complicado.
+            Necesita trabajar más inteligente.
+          </h3>
+
+          <p>
+            Cada sistema se diseña para centralizar información, reducir errores,
+            mejorar la comunicación interna, acelerar tareas y darle a la gerencia
+            una visión más clara de la operación.
+          </p>
+
+          <div class="benefit-grid">
+            <div class="benefit">
+              <b>Menos</b>
+              <span>procesos manuales y tareas repetitivas.</span>
+            </div>
+
+            <div class="benefit">
+              <b>Más</b>
+              <span>control sobre clientes, tareas y datos.</span>
+            </div>
+
+            <div class="benefit">
+              <b>Mejor</b>
+              <span>visibilidad con reportes y métricas.</span>
+            </div>
+
+            <div class="benefit">
+              <b>Mayor</b>
+              <span>capacidad para crecer y escalar.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <img src="assets/logo.png" alt="AIPRops Logo" class="footer-logo-img">
+      </div>
+
+      <p>
+        © 2026 AIPRops · Sistemas · Automatización · Datos · Puerto Rico<br>
+        787-478-8885 · soluciones@aiprops.online
+      </p>
+
+      <div class="footer-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#soluciones">Soluciones</a>
+        <a href="/next/" style="color:#62baff;font-weight:900">NEXT</a>
+        <a href="#agenda">Contacto</a>
+        <a href="tel:+17874788885">787-478-8885</a>
+        <a href="mailto:soluciones@aiprops.online">Email</a>
+        <a href="https://wa.me/17874788885" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="/politica-de-privacidad">Política de privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="mobile-convert-cta" href="#agenda"><span>Solicitar evaluación →</span></a>
+
+  <a
+    class="floating-whatsapp"
+    href="https://wa.me/17874788885"
+    target="_blank"
+    rel="noopener"
+    aria-label="Contactar por WhatsApp"
+  >
+    ☎
+  </a>
+
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mobilePanel = document.getElementById("mobilePanel");
+
+    menuBtn.addEventListener("click", () => {
+      mobilePanel.classList.toggle("active");
+      menuBtn.textContent = mobilePanel.classList.contains("active") ? "×" : "☰";
+    });
+
+    document.querySelectorAll(".mobile-panel a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobilePanel.classList.remove("active");
+        menuBtn.textContent = "☰";
+      });
+    });
+  </script>
+
+
+<script>
+// AIProps Solutions Lab: para activar un video, colocar assets/demos/{id}.mp4 y cambiar su propiedad video.
+(function(){
+ const demos={
+ legalops:{name:'LegalOps Pro V3',description:'Expedientes, tareas, documentos, bitácoras y reportes financieros por caso.',video:'assets/demos/legalops.mp4'},
+ quoteflow:{name:'QuoteFlow Pro V4',description:'Cotizaciones, facturación, inventario, compras, cobros y control financiero.',video:'assets/demos/quoteflow.mp4'},
+ autosales:{name:'AutoSales Pro V2',description:'Vehículos, costos de adquisición, preparación, ventas, cobros y márgenes.',video:'assets/demos/autosales.mp4'},
+ retail:{name:'RetailControl Pro V2',description:'Compras, inventario, devoluciones, proveedores y reportes.',video:'assets/demos/retail.mp4'},
+ reconciliation:{name:'ReconciliationHub Pro V2',description:'Cierres diarios, conciliaciones, evidencia, revisiones y auditoría.',video:'assets/demos/reconciliation.mp4'},
+ erp:{name:'Business ERP V2',description:'Ventas, compras, inventario, cuentas por cobrar y pagar y reportes.',video:'assets/demos/erp.mp4'}
+ };
+ const dialog=document.getElementById('labVideoDialog');if(!dialog)return;
+ const holder=document.getElementById('labVideoHolder');
+ document.querySelectorAll('.lab-filter').forEach(btn=>btn.addEventListener('click',()=>{
+   const f=btn.dataset.filter;
+   document.querySelectorAll('.lab-filter').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   document.querySelectorAll('.lab-card').forEach(card=>{card.hidden=f!=='todos'&&card.dataset.category!==f;});
+ }));
+ document.querySelectorAll('[data-demo]').forEach(btn=>btn.addEventListener('click',()=>{
+   const data=demos[btn.dataset.demo];if(!data)return;
+   document.getElementById('labDialogTitle').textContent=data.name;
+   document.getElementById('labDialogCopy').textContent=data.description+' Solicita una evaluación para conversar sobre una solución adaptada a tu negocio.';
+   holder.replaceChildren();
+   if(data.video){const video=document.createElement('video');video.controls=true;video.preload='none';video.playsInline=true;video.poster='assets/demos/'+btn.dataset.demo+'-poster.jpg';video.src=data.video;holder.append(video);}
+   else{const placeholder=document.createElement('div');placeholder.className='lab-placeholder';placeholder.innerHTML='<span class="play" aria-hidden="true">▶</span><strong>Demostración en preparación</strong><span>Próximamente publicaremos el video funcional de esta solución.</span>';holder.append(placeholder);}
+   if(dialog.showModal)dialog.showModal();
+ }));
+ document.getElementById('labDialogClose').addEventListener('click',()=>dialog.close());
+ document.getElementById('labDialogCta').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+ dialog.addEventListener('close',()=>{const video=holder.querySelector('video');if(video)video.pause()});
+})();
+</script>
+
+<script>
+(function(){
+  const form=document.getElementById('aipropsLeadForm');if(!form)return;
+  const $=id=>document.getElementById(id),calendlyUrl='https://calendly.com/aiprops/30min';let saved={};
+  const map={quoteflow:'QuoteFlow Pro',autosales:'AutoSales Pro',legalops:'LegalOps Pro',retail:'RetailControl Pro',reconciliation:'ReconciliationHub Pro',erp:'Business ERP Pro'};
+  const qs=new URLSearchParams(location.search);if(map[qs.get('solution')])$('leadSolution').value=map[qs.get('solution')];
+  document.querySelectorAll('.lab-card .lab-action.main').forEach(a=>{const slug=(a.getAttribute('href').split('/').filter(Boolean).pop());if(map[slug])a.href=a.href;});
+  document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>{if(map[button.dataset.demo])$('leadSolution').value=map[button.dataset.demo]}));
+  document.querySelectorAll('.need-choice').forEach(button=>button.addEventListener('click',()=>{
+    document.querySelectorAll('.need-choice').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    $('leadNeed').value=button.dataset.need;
+    document.getElementById('leadPanel').scrollIntoView({behavior:'smooth',block:'center'});
+  }));
+
+  const sticky=document.querySelector('.mobile-convert-cta');
+  if(sticky && 'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{sticky.hidden=entries[0].isIntersecting;},{threshold:0.12});observer.observe(document.getElementById('agenda'));}
+  form.addEventListener('submit',async(event)=>{
+    event.preventDefault();const status=$('leadStatus');if(!form.reportValidity())return;
+    const data=Object.fromEntries(new FormData(form).entries());if(data.consent!=='on'){status.textContent='Debes autorizar el contacto.';return}
+    const btn=$('leadSubmitBtn');btn.disabled=true;status.textContent='Enviando tu solicitud...';
+    try{
+      const response=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'No se pudo enviar la solicitud.');
+      if(window.AIPropsMeta) window.AIPropsMeta.trackLead();
+      saved={name:data.name,email:data.email};form.closest('.lead-panel').hidden=true;$('leadSuccess').hidden=false;
+      $('leadSuccessCopy').textContent=result.confirmationSent?'Recibirás un correo de confirmación con los detalles y un enlace para elegir una fecha. También puedes escogerla aquí.':'Recibimos tu solicitud. Puedes elegir una fecha aquí; si no recibes el correo de confirmación, revisa tu carpeta de correo no deseado o comunícate con nosotros.';
+      $('leadSuccess').focus();
+    }catch(err){status.textContent=err.message+' También puedes escribir a soluciones@aiprops.online.'}finally{btn.disabled=false}
+  });
+  $('openCalendly').addEventListener('click',()=>{
+    const holder=$('calendlyAfterLead');holder.hidden=false;holder.scrollIntoView({behavior:'smooth',block:'center'});
+    if(holder.dataset.loaded)return;
+    if(window.Calendly&&typeof window.Calendly.initInlineWidget==='function'){
+      window.Calendly.initInlineWidget({url:calendlyUrl,parentElement:holder,prefill:{name:saved.name,email:saved.email},utm:{utmSource:'aiprops_web',utmMedium:'formulario',utmCampaign:'evaluacion'}});holder.dataset.loaded='1';
+    }else{holder.innerHTML='<p style="padding:24px;color:#233">El calendario no cargó. Usa el enlace para abrir Calendly en otra pestaña.</p>'}
+  });
+})();
+</script>
+</body>
+</html>
